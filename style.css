@@ -1391,3 +1391,253 @@ body {
         gap: 10px;
     }
 }
+
+/* ============================================
+   PREMIUM LOADER SCREEN
+   ============================================ */
+#loader-screen {
+    z-index: 100;
+    background: var(--bg-primary);
+    flex-direction: column;
+}
+
+#loader-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+.loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    position: relative;
+}
+
+/* Spinning Rings */
+.loader-ring-container {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loader-ring {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: var(--accent-cyan);
+    border-right-color: rgba(0, 240, 255, 0.2);
+    animation: loaderSpin 1.8s linear infinite;
+    filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.4));
+}
+
+.loader-ring.ring-2 {
+    width: 150px;
+    height: 150px;
+    border-top-color: var(--accent-magenta);
+    border-right-color: rgba(255, 0, 170, 0.2);
+    border-left-color: rgba(255, 0, 170, 0.1);
+    animation: loaderSpinReverse 2.2s linear infinite;
+    filter: drop-shadow(0 0 8px rgba(255, 0, 170, 0.4));
+}
+
+.loader-ring.ring-3 {
+    width: 120px;
+    height: 120px;
+    border-top-color: var(--accent-purple);
+    border-right-color: rgba(139, 92, 246, 0.15);
+    animation: loaderSpin 1.4s linear infinite;
+    filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.4));
+}
+
+@keyframes loaderSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes loaderSpinReverse {
+    to { transform: rotate(-360deg); }
+}
+
+/* 3D Loader Die */
+.loader-die-wrapper {
+    width: 56px;
+    height: 56px;
+    perspective: 400px;
+    position: relative;
+    z-index: 2;
+}
+
+.loader-die {
+    width: 56px;
+    height: 56px;
+    transform-style: preserve-3d;
+    animation: loaderDieSpin 4s ease-in-out infinite;
+}
+
+@keyframes loaderDieSpin {
+    0%   { transform: rotateX(0deg) rotateY(0deg); }
+    25%  { transform: rotateX(90deg) rotateY(90deg); }
+    50%  { transform: rotateX(180deg) rotateY(180deg); }
+    75%  { transform: rotateX(270deg) rotateY(270deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+.loader-face {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(145deg, #1a1a3a, #12122a);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    display: grid;
+    padding: 8px;
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.04);
+}
+
+.lf-1 { transform: rotateY(0deg) translateZ(28px); justify-items: center; align-items: center; }
+.lf-2 { transform: rotateY(180deg) translateZ(28px); grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; }
+.lf-3 { transform: rotateY(90deg) translateZ(28px); grid-template-columns: 1fr 1fr 1fr; align-items: center; justify-items: center; }
+.lf-4 { transform: rotateY(-90deg) translateZ(28px); grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; }
+.lf-5 { transform: rotateX(90deg) translateZ(28px); grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; }
+.lf-5 .ldot:nth-child(5) { grid-column: 1 / -1; }
+.lf-6 { transform: rotateX(-90deg) translateZ(28px); grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; }
+
+.ldot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(0, 240, 255, 0.6);
+}
+
+/* Loader Brand */
+.loader-brand {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+}
+
+.loader-brand-fate {
+    font-size: 2.4rem;
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 15px rgba(0, 240, 255, 0.3));
+    animation: loaderTextPulse 2s ease-in-out infinite;
+}
+
+.loader-brand-dice {
+    font-size: 2.4rem;
+    background: linear-gradient(135deg, var(--accent-magenta), var(--accent-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 15px rgba(255, 0, 170, 0.3));
+    animation: loaderTextPulse 2s ease-in-out infinite;
+    animation-delay: 0.5s;
+}
+
+@keyframes loaderTextPulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+/* Loader Progress Bar */
+.loader-bar-container {
+    width: 260px;
+}
+
+.loader-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+.loader-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-magenta));
+    background-size: 200% 100%;
+    animation: loaderBarShimmer 2s linear infinite;
+    transition: width 0.3s var(--ease-out-expo);
+    position: relative;
+    z-index: 1;
+}
+
+.loader-bar-glow {
+    position: absolute;
+    top: -4px;
+    left: 0;
+    height: 12px;
+    width: 0%;
+    background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.3), transparent);
+    filter: blur(4px);
+    border-radius: 6px;
+    transition: width 0.3s var(--ease-out-expo);
+}
+
+@keyframes loaderBarShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Loader Status Text */
+.loader-status {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    position: relative;
+    overflow: hidden;
+    min-height: 18px;
+    transition: opacity 0.3s ease;
+}
+
+.loader-status::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.15), transparent);
+    animation: statusShimmer 2.5s ease-in-out infinite;
+}
+
+@keyframes statusShimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Scanlines overlay */
+.loader-scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.03) 2px,
+        rgba(0, 0, 0, 0.03) 4px
+    );
+    z-index: 0;
+}

@@ -765,7 +765,87 @@ class FateDiceGame {
     }
 }
 
+// ---- Loader System ----
+class LoaderSystem {
+    constructor() {
+        this.bar = document.getElementById('loader-bar-fill');
+        this.barGlow = document.querySelector('.loader-bar-glow');
+        this.status = document.getElementById('loader-status');
+        this.loaderScreen = document.getElementById('loader-screen');
+        this.introScreen = document.getElementById('intro-screen');
+        this.progress = 0;
+    }
+
+    async run() {
+        const phases = [
+            { target: 20, text: 'Initializing...', duration: 500 },
+            { target: 45, text: 'Loading assets...', duration: 600 },
+            { target: 65, text: 'Building 3D engine...', duration: 700 },
+            { target: 80, text: 'Preparing dice physics...', duration: 500 },
+            { target: 92, text: 'Setting up arena...', duration: 400 },
+            { target: 100, text: 'Ready!', duration: 300 },
+        ];
+
+        for (const phase of phases) {
+            this.status.textContent = phase.text;
+            await this._animateTo(phase.target, phase.duration);
+            await this._wait(150);
+        }
+
+        // Final flash effect
+        this.bar.style.boxShadow = '0 0 20px rgba(0, 240, 255, 0.6)';
+        await this._wait(400);
+
+        // Transition to intro
+        this.loaderScreen.classList.add('fade-out');
+        await this._wait(300);
+        this.introScreen.classList.add('active');
+        await this._wait(600);
+        this.loaderScreen.style.display = 'none';
+
+        // Start the game engine
+        new FateDiceGame();
+    }
+
+    _animateTo(target, duration) {
+        return new Promise(resolve => {
+            const start = this.progress;
+            const diff = target - start;
+            const startTime = performance.now();
+
+            const step = (now) => {
+                const elapsed = now - startTime;
+                const t = Math.min(elapsed / duration, 1);
+                // Ease out cubic
+                const ease = 1 - Math.pow(1 - t, 3);
+                this.progress = start + diff * ease;
+                this.bar.style.width = `${this.progress}%`;
+                this.barGlow.style.width = `${this.progress}%`;
+
+                if (t < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    this.progress = target;
+                    resolve();
+                }
+            };
+            requestAnimationFrame(step);
+        });
+    }
+
+    _wait(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+}
+
 // ---- Initialize ----
 document.addEventListener('DOMContentLoaded', () => {
-    new FateDiceGame();
+    // Wait for fonts to load, then run loader
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+            new LoaderSystem().run();
+        });
+    } else {
+        new LoaderSystem().run();
+    }
 });
